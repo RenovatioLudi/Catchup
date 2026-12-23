@@ -62,6 +62,12 @@ public final class NewOptions {
                 value -> Catchup.settings.set("menuBackgroundBlur", value));
     }
 
+    /** Before "Text Background Opacity", where 1.20.5 has it. */
+    public static OptionInstance<?>[] accessibility(OptionInstance<?>[] list) {
+        return Catchup.settings.newerMenus
+                ? insert(list, options().textBackgroundOpacity(), menuBackgroundBlur()) : list;
+    }
+
     //#endif
     private static Options options() {
         return Minecraft.getInstance().options;
