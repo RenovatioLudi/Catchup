@@ -30,17 +30,23 @@ public final class FabricClient implements ClientModInitializer {
                 HudRenderCallback.EVENT.register((graphics, delta) -> LegacyF3.drawAlwaysOn(graphics, 0F)));
         Catchup.load("the clouds", () -> {
             Clouds.init(loader.isModLoaded("sodium"));
-            CoreShaderRegistrationCallback.EVENT.register(context -> context.register(
-                    //#if 1.20.1
-                    new ResourceLocation(Catchup.MODID, "clouds"),
-                    //#else
-                    ResourceLocation.fromNamespaceAndPath(Catchup.MODID, "clouds"),
-                    //#endif
-                    DefaultVertexFormat.POSITION_TEX_COLOR_NORMAL, FarClouds::setShader));
+            CoreShaderRegistrationCallback.EVENT.register(context ->
+                    context.register(cloudShader(), DefaultVertexFormat.POSITION_TEX_COLOR_NORMAL, FarClouds::setShader));
         });
         //#endif
         //#if 1.20.1
         Catchup.load("the menu blur", () -> BoxBlur.init(loader.isModLoaded("blur")));
         //#endif
     }
+    //#if 1.20.1
+
+    private static ResourceLocation cloudShader() {
+        return new ResourceLocation(Catchup.MODID, "clouds");
+    }
+    //#elif 1.21.1
+
+    private static ResourceLocation cloudShader() {
+        return ResourceLocation.fromNamespaceAndPath(Catchup.MODID, "clouds");
+    }
+    //#endif
 }

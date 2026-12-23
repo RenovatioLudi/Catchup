@@ -14,9 +14,9 @@ common/src/main/java/gtnhqol/catchup/f3/mixin/WorldOverlaysMixin.java 1.20.1 1.2
 common/src/main/java/gtnhqol/catchup/f3/mixin/DebugKeysMixin.java 1.20.1 1.21.1
 common/src/main/java/gtnhqol/catchup/f3/mixin/CrosshairEntryMixin.java 1.20.1 1.21.1
 common/src/main/java/gtnhqol/catchup/f3/ 1.20.1 1.21.1 26.1.2 26.2 26.3
-common/src/main/java/gtnhqol/catchup/mixin/ 1.20.1 1.21.1
 common/src/main/java/gtnhqol/catchup/mixin/EditGameRulesMixin.java 1.20.1
 common/src/main/java/gtnhqol/catchup/mixin/EditGameRulesAccessor.java 1.21.1
+common/src/main/java/gtnhqol/catchup/mixin/ 1.20.1 1.21.1
 common/src/main/java/gtnhqol/catchup/clouds/ 1.20.1 1.21.1
 common/src/main/java/gtnhqol/catchup/menus/ 1.20.1
 common/src/main/java/gtnhqol/catchup/client/NewOptions.java 1.20.1 1.21.1

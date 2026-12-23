@@ -10,5 +10,5 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface SelectionListInvoker {
 
     @Invoker("replaceEntries")
-    <E extends AbstractSelectionList.Entry<E>> void catchup$replaceEntries(Collection<E> entries);
+    void catchup$replaceEntries(Collection<?> entries);
 }

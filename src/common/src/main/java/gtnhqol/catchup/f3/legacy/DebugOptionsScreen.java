@@ -106,7 +106,7 @@ public final class DebugOptionsScreen extends Screen {
             int most = (int) minecraft.getWindow().getGuiScale();
             // from "match the game" through "auto" to the GUI scale in use, and round again
             int next = Mth.clamp(Catchup.settings.f3Scale, -1, most) + step;
-            Catchup.settings.setF3Scale(next > most ? -1 : next < -1 ? most : next);
+            Catchup.settings.set("f3Scale", next > most ? -1 : next < -1 ? most : next);
         }).bounds(0, 0, ARROW_WIDTH, 16).build();
     }
 

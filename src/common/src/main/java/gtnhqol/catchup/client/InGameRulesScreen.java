@@ -10,11 +10,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
-import net.minecraft.client.gui.components.AbstractSelectionList;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.StringWidget;
-import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -39,11 +37,11 @@ public final class InGameRulesScreen extends EditGameRulesScreen {
     private boolean built;
 
     private EditBox search;
-    private AbstractSelectionList<?> list;
+    private EditGameRulesScreen.RuleList list;
     /** Every row of the list, in order; a category row has no rule. */
     private final List<Row> rows = new ArrayList<>();
 
-    private record Row(AbstractSelectionList.Entry<?> entry, GameRules.Category category, GameRules.Key<?> key) {
+    private record Row(EditGameRulesScreen.RuleEntry entry, GameRules.Category category, GameRules.Key<?> key) {
     }
 
     public InGameRulesScreen(Screen parent, IntegratedServer server) {
@@ -100,7 +98,7 @@ public final class InGameRulesScreen extends EditGameRulesScreen {
     private void findRows() {
         rows.clear();
         for (GuiEventListener child : children()) {
-            if (child instanceof AbstractSelectionList<?> found) list = found;
+            if (child instanceof EditGameRulesScreen.RuleList found) list = found;
         }
         Map<GameRules.Category, List<GameRules.Key<?>>> byCategory = new TreeMap<>();
         GameRules.visitGameRuleTypes(new GameRules.GameRuleTypeVisitor() {
@@ -110,7 +108,7 @@ public final class InGameRulesScreen extends EditGameRulesScreen {
             }
         });
         int at = 0;
-        List<? extends AbstractSelectionList.Entry<?>> entries = list.children();
+        List<EditGameRulesScreen.RuleEntry> entries = list.children();
         for (Map.Entry<GameRules.Category, List<GameRules.Key<?>>> category : byCategory.entrySet()) {
             category.getValue().sort(Comparator.comparing(GameRules.Key::getId));
             if (at < entries.size()) rows.add(new Row(entries.get(at++), category.getKey(), null));
@@ -123,8 +121,8 @@ public final class InGameRulesScreen extends EditGameRulesScreen {
     /** Puts {@code rules} into the list's buttons and boxes, and so into the rules on screen. */
     private void apply(GameRules rules) {
         for (Row row : rows) {
-            if (row.key() == null || !(row.entry() instanceof ContainerEventHandler holder)) continue;
-            for (GuiEventListener widget : holder.children()) {
+            if (row.key() == null) continue;
+            for (GuiEventListener widget : row.entry().children()) {
                 set(row.key(), rules, widget);
             }
         }
@@ -147,7 +145,7 @@ public final class InGameRulesScreen extends EditGameRulesScreen {
         //#if 1.20.1
         list.updateSize(width, height, 36, height - 32);
         //#else
-        ((EditGameRulesAccessor) this).catchup$layout().setHeaderHeight(36);
+        ((EditGameRulesAccessor) (Object) this).catchup$layout().setHeaderHeight(36);
         repositionElements();
         //#endif
     }
@@ -165,7 +163,7 @@ public final class InGameRulesScreen extends EditGameRulesScreen {
     //#endif
     private void filter(String text) {
         String wanted = text.toLowerCase(Locale.ROOT);
-        List<AbstractSelectionList.Entry<?>> kept = new ArrayList<>();
+        List<EditGameRulesScreen.RuleEntry> kept = new ArrayList<>();
         Row heading = null;
         for (Row row : rows) {
             if (row.key() == null) {
