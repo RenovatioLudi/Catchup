@@ -1,0 +1,18 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "gtnhqol.catchup.f3.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CrosshairEntryMixin",
+    "DebugKeysMixin",
+    "DebugRendererAccessor",
+    "KeyboardHandlerAccessor",
+    "LinesMixin",
+    "OverlayInvoker",
+    "WorldOverlaysMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

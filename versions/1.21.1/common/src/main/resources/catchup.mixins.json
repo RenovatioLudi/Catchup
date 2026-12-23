@@ -1,0 +1,25 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "gtnhqol.catchup.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ChatOptionsMixin",
+    "ChatScreenMixin",
+    "CommandSuggestionsMixin",
+    "ControlsMixin",
+    "EditGameRulesAccessor",
+    "InBedChatScreenMixin",
+    "LocalPlayerMixin",
+    "MinecraftMixin",
+    "MouseHandlerMixin",
+    "MouseSettingsMixin",
+    "OptionsScreenMixin",
+    "RecipeBookComponentMixin",
+    "SelectionListInvoker",
+    "VideoSettingsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

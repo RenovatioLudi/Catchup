@@ -1,0 +1,46 @@
+package gtnhqol.catchup.fabric;
+
+import gtnhqol.catchup.Catchup;
+import gtnhqol.catchup.f3.F3;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
+//#if <=1.21.1
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import gtnhqol.catchup.client.Clouds;
+import gtnhqol.catchup.clouds.FarClouds;
+import gtnhqol.catchup.f3.legacy.LegacyF3;
+import net.fabricmc.fabric.api.client.rendering.v1.CoreShaderRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.minecraft.resources.ResourceLocation;
+//#endif
+//#if 1.20.1
+import gtnhqol.catchup.menus.BoxBlur;
+//#endif
+
+/** The Fabric entry point (fabric.mod.json, "client"). */
+public final class FabricClient implements ClientModInitializer {
+
+    @Override
+    public void onInitializeClient() {
+        FabricLoader loader = FabricLoader.getInstance();
+        Catchup.init(loader.getConfigDir());
+        Catchup.load("the F3 panels", () -> F3.init(loader.isModLoaded("f3backport")));
+        //#if <=1.21.1
+        Catchup.load("the F3 entries shown with F3 closed", () ->
+                HudRenderCallback.EVENT.register((graphics, delta) -> LegacyF3.drawAlwaysOn(graphics, 0F)));
+        Catchup.load("the clouds", () -> {
+            Clouds.init(loader.isModLoaded("sodium"));
+            CoreShaderRegistrationCallback.EVENT.register(context -> context.register(
+                    //#if 1.20.1
+                    new ResourceLocation(Catchup.MODID, "clouds"),
+                    //#else
+                    ResourceLocation.fromNamespaceAndPath(Catchup.MODID, "clouds"),
+                    //#endif
+                    DefaultVertexFormat.POSITION_TEX_COLOR_NORMAL, FarClouds::setShader));
+        });
+        //#endif
+        //#if 1.20.1
+        Catchup.load("the menu blur", () -> BoxBlur.init(loader.isModLoaded("blur")));
+        //#endif
+    }
+}

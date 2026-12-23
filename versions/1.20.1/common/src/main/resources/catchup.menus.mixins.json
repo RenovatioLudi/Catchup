@@ -1,0 +1,18 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "gtnhqol.catchup.menus.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "catchup.refmap.json",
+  "client": [
+    "MenuCreateWorldMixin",
+    "MenuListMixin",
+    "MenuScreenMixin",
+    "MenuTabButtonMixin",
+    "MenuTabsMixin",
+    "MenuTitleMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

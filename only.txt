@@ -1,0 +1,28 @@
+# src files that exist only in some versions: <path or folder/> <versions>
+# 1.20.1 is Forge + Fabric: its forge/ project lives whole in versions/1.20.1/forge/.
+neoforge/ 1.21.1 26.1.2 26.2 26.3
+common/src/main/java/gtnhqol/catchup/f3/Capture.java 26.1.2 26.2 26.3
+common/src/main/java/gtnhqol/catchup/f3/mixin/ColumnsMixin.java 26.1.2 26.2 26.3
+common/src/main/java/gtnhqol/catchup/f3/api/ 1.20.1 1.21.1
+common/src/main/java/gtnhqol/catchup/f3/legacy/ 1.20.1 1.21.1
+common/src/main/java/gtnhqol/catchup/f3/mixin/KeyboardHandlerAccessor.java 1.20.1 1.21.1
+common/src/main/java/gtnhqol/catchup/f3/mixin/LinesMixin.java 1.20.1 1.21.1
+common/src/main/java/gtnhqol/catchup/f3/mixin/OverlayInvoker.java 1.20.1 1.21.1
+common/src/main/java/gtnhqol/catchup/f3/mixin/GuiAccessor.java 1.20.1
+common/src/main/java/gtnhqol/catchup/f3/mixin/DebugRendererAccessor.java 1.20.1 1.21.1
+common/src/main/java/gtnhqol/catchup/f3/mixin/WorldOverlaysMixin.java 1.20.1 1.21.1
+common/src/main/java/gtnhqol/catchup/f3/mixin/DebugKeysMixin.java 1.20.1 1.21.1
+common/src/main/java/gtnhqol/catchup/f3/mixin/CrosshairEntryMixin.java 1.20.1 1.21.1
+common/src/main/java/gtnhqol/catchup/f3/ 1.20.1 1.21.1 26.1.2 26.2 26.3
+common/src/main/java/gtnhqol/catchup/mixin/ 1.20.1 1.21.1
+common/src/main/java/gtnhqol/catchup/mixin/EditGameRulesMixin.java 1.20.1
+common/src/main/java/gtnhqol/catchup/mixin/EditGameRulesAccessor.java 1.21.1
+common/src/main/java/gtnhqol/catchup/clouds/ 1.20.1 1.21.1
+common/src/main/java/gtnhqol/catchup/menus/ 1.20.1
+common/src/main/java/gtnhqol/catchup/client/NewOptions.java 1.20.1 1.21.1
+common/src/main/java/gtnhqol/catchup/client/ChatDrafts.java 1.20.1 1.21.1
+common/src/main/java/gtnhqol/catchup/client/Clouds.java 1.20.1 1.21.1
+common/src/main/java/gtnhqol/catchup/client/WorldOptionsScreen.java 1.20.1 1.21.1
+common/src/main/java/gtnhqol/catchup/client/InGameRulesScreen.java 1.20.1 1.21.1
+common/src/main/resources/assets/catchup/shaders/ 1.20.1 1.21.1
+common/src/main/resources/assets/minecraft/shaders/ 1.20.1
