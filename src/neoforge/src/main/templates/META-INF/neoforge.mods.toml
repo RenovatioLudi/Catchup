@@ -32,7 +32,6 @@ Features from newer Minecraft, brought back to older versions, each with its own
     ordering="NONE"
     side="BOTH"
 
-# NEI Rewrite is optional: the mod adds to it when it is installed and runs without it.
 
 [[mixins]]
 config="catchup.mixins.json"

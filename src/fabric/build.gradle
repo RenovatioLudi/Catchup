@@ -81,8 +81,6 @@ processResources {
             mod_version          : mod_version,
             mod_authors          : mod_authors,
             minecraft_version    : minecraft_version,
-            // 1.x versions differ too much to share a jar; on 26.x a hotfix is fine
-            minecraft_dependency : minecraft_version.startsWith('1.') ? minecraft_version : "~${minecraft_version}",
             fabric_loader_version: findProperty('fabric_loader_min') ?: fabric_loader_version,
             java_version         : javaVersion,
     ]
