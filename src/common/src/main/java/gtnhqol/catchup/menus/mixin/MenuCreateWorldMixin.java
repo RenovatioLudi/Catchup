@@ -26,4 +26,15 @@ public abstract class MenuCreateWorldMixin {
         NewMenus.panoramaBehind(graphics, self.width, self.height);
         graphics.fill(0, 24, self.width, self.height, 0x40000000);
     }
+
+    @WrapOperation(method = "render", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Lnet/minecraft/resources/ResourceLocation;IIFFIIII)V"))
+    private void catchup$footer(GuiGraphics graphics, ResourceLocation texture, int x, int y, float u, float v, int w,
+            int h, int textureWidth, int textureHeight, Operation<Void> original) {
+        if (NewMenus.on()) {
+            NewMenus.footerLine(graphics, x, x + w, y);
+        } else {
+            original.call(graphics, texture, x, y, u, v, w, h, textureWidth, textureHeight);
+        }
+    }
 }

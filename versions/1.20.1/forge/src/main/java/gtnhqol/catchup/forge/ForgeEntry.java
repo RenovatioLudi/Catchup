@@ -55,6 +55,7 @@ public final class ForgeEntry {
         }
 
         private static void shaders(RegisterShadersEvent event) {
+            FarClouds.setShader(null);
             try {
                 event.registerShader(new ShaderInstance(event.getResourceProvider(),
                         new ResourceLocation(Catchup.MODID, "clouds"),

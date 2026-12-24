@@ -29,7 +29,7 @@ public final class FabricClient implements ClientModInitializer {
         Catchup.load("the F3 entries shown with F3 closed", () ->
                 HudRenderCallback.EVENT.register((graphics, delta) -> LegacyF3.drawAlwaysOn(graphics, 0F)));
         Catchup.load("the clouds", () -> {
-            Clouds.init(loader.isModLoaded("sodium"));
+            Clouds.init(loader.isModLoaded("sodium") || loader.isModLoaded("vulkanmod"));
             CoreShaderRegistrationCallback.EVENT.register(context ->
                     context.register(cloudShader(), DefaultVertexFormat.POSITION_TEX_COLOR_NORMAL, FarClouds::setShader));
         });

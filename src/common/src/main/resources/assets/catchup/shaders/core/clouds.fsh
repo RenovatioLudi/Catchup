@@ -5,7 +5,7 @@ uniform vec4 ColorModulator;
 uniform float CloudEnd;
 
 in vec2 texCoord0;
-in float vertexDistance;
+in vec3 viewPosition;
 in vec4 vertexColor;
 
 out vec4 fragColor;
@@ -15,6 +15,6 @@ void main() {
     if (color.a < 0.1) {
         discard;
     }
-    color.a *= 1.0 - clamp(vertexDistance / CloudEnd, 0.0, 1.0);
+    color.a *= 1.0 - clamp(length(viewPosition) / CloudEnd, 0.0, 1.0);
     fragColor = color;
 }

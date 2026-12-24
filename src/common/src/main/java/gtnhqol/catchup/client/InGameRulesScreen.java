@@ -1,11 +1,11 @@
 package gtnhqol.catchup.client;
 
-import gtnhqol.catchup.mixin.SelectionListInvoker;
-//#if 1.21.1
+import gtnhqol.catchup.Catchup;
 import gtnhqol.catchup.mixin.EditGameRulesAccessor;
-//#endif
+import gtnhqol.catchup.mixin.RuleEntryAccessor;
+import gtnhqol.catchup.mixin.SelectionListInvoker;
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -19,7 +19,10 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.client.server.IntegratedServer;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.level.GameRules;
 
 /**
@@ -38,10 +41,19 @@ public final class InGameRulesScreen extends EditGameRulesScreen {
 
     private EditBox search;
     private EditGameRulesScreen.RuleList list;
-    /** Every row of the list, in order; a category row has no rule. */
+    /** Every row of the list, in order. */
     private final List<Row> rows = new ArrayList<>();
+    /** What is typed in the search box, kept when the screen is built again. */
+    private String query = "";
 
-    private record Row(EditGameRulesScreen.RuleEntry entry, GameRules.Category category, GameRules.Key<?> key) {
+    /**
+     * A row of the list. A heading has no id. A rule row has the id its tooltip starts with, and the key of that
+     * id when the game knows it.
+     */
+    private record Row(EditGameRulesScreen.RuleEntry entry, String id, GameRules.Key<?> key) {
+        boolean heading() {
+            return id == null;
+        }
     }
 
     public InGameRulesScreen(Screen parent, IntegratedServer server) {
@@ -81,41 +93,58 @@ public final class InGameRulesScreen extends EditGameRulesScreen {
         // values to edit in afterwards.
         GameRules edited = built ? shown.copy() : server.getGameRules().copy();
         shown.assignFrom(new GameRules(), null);
+        //#if 1.20.1
+        // the boxes are made anew; a bad number left in an old one must not keep Done greyed out
+        ((EditGameRulesAccessor) (Object) this).catchup$invalid().clear();
+        //#endif
         super.init();
         built = true;
         findRows();
         apply(edited);
+        // and every rule, also one without a button or box here, holds the world's value again
+        shown.assignFrom(edited, null);
 
         search = new EditBox(font, width / 2 - 100, 17, 200, 15, Component.translatable("catchup.gameRules.search"));
-        search.setHint(Component.translatable("catchup.gameRules.search"));
+        search.setHint(Component.translatable("catchup.gameRules.search")
+                .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+        search.setValue(query);
         search.setResponder(this::filter);
         addRenderableWidget(search);
         moveContents();
+        if (!query.isEmpty()) filter(query);
         setInitialFocus(search);
     }
 
-    /** The rows in the order the game's list builds them: categories in their order, each with its rules by name. */
+    /**
+     * The list's rows, each matched to its rule by the id its tooltip starts with: other mods add headings and move
+     * rules between them, so the order says nothing.
+     */
     private void findRows() {
         rows.clear();
         for (GuiEventListener child : children()) {
             if (child instanceof EditGameRulesScreen.RuleList found) list = found;
         }
-        Map<GameRules.Category, List<GameRules.Key<?>>> byCategory = new TreeMap<>();
+        Map<String, GameRules.Key<?>> keys = new HashMap<>();
         GameRules.visitGameRuleTypes(new GameRules.GameRuleTypeVisitor() {
             @Override
             public <T extends GameRules.Value<T>> void visit(GameRules.Key<T> key, GameRules.Type<T> type) {
-                byCategory.computeIfAbsent(key.getCategory(), category -> new ArrayList<>()).add(key);
+                keys.put(key.getId(), key);
             }
         });
-        int at = 0;
-        List<EditGameRulesScreen.RuleEntry> entries = list.children();
-        for (Map.Entry<GameRules.Category, List<GameRules.Key<?>>> category : byCategory.entrySet()) {
-            category.getValue().sort(Comparator.comparing(GameRules.Key::getId));
-            if (at < entries.size()) rows.add(new Row(entries.get(at++), category.getKey(), null));
-            for (GameRules.Key<?> key : category.getValue()) {
-                if (at < entries.size()) rows.add(new Row(entries.get(at++), category.getKey(), key));
-            }
+        for (EditGameRulesScreen.RuleEntry entry : list.children()) {
+            List<FormattedCharSequence> tooltip = ((RuleEntryAccessor) entry).catchup$tooltip();
+            String id = tooltip == null || tooltip.isEmpty() ? null : text(tooltip.get(0));
+            rows.add(new Row(entry, id, id == null ? null : keys.get(id)));
         }
+    }
+
+    private static String text(FormattedCharSequence line) {
+        StringBuilder out = new StringBuilder();
+        line.accept((index, style, codePoint) -> {
+            out.appendCodePoint(codePoint);
+            return true;
+        });
+        return out.toString();
     }
 
     /** Puts {@code rules} into the list's buttons and boxes, and so into the rules on screen. */
@@ -134,9 +163,17 @@ public final class InGameRulesScreen extends EditGameRulesScreen {
         T value = rules.getRule(key);
         if (widget instanceof EditBox box) {
             box.setValue(value.serialize());
-        } else if (widget instanceof CycleButton<?> button && value instanceof GameRules.BooleanValue bool) {
-            ((CycleButton<Boolean>) button).setValue(bool.get());
-            shown.getRule(key).setFrom(value, null);
+        } else if (widget instanceof CycleButton<?> button) {
+            if (value instanceof GameRules.BooleanValue bool) {
+                ((CycleButton<Boolean>) button).setValue(bool.get());
+            } else {
+                // another mod's kind of rule, such as Fabric's choice of names
+                try {
+                    ((CycleButton<Object>) button).setValue(value.getClass().getMethod("get").invoke(value));
+                } catch (ReflectiveOperationException | RuntimeException e) {
+                    Catchup.LOGGER.debug("Cannot show the value of game rule {}", key.getId(), e);
+                }
+            }
         }
     }
 
@@ -162,28 +199,37 @@ public final class InGameRulesScreen extends EditGameRulesScreen {
 
     //#endif
     private void filter(String text) {
+        query = text;
         String wanted = text.toLowerCase(Locale.ROOT);
         List<EditGameRulesScreen.RuleEntry> kept = new ArrayList<>();
         Row heading = null;
+        String headingName = "";
         for (Row row : rows) {
-            if (row.key() == null) {
+            if (row.heading()) {
                 heading = row;
-            } else if (matches(row, wanted)) {
-                if (heading != null) kept.add(heading.entry());
-                heading = null;
-                kept.add(row.entry());
+                headingName = "";
+            } else {
+                if (row.key() != null) headingName = I18n.get(row.key().getCategory().getDescriptionId());
+                if (wanted.isEmpty() || matches(row, wanted, headingName)) {
+                    if (heading != null) kept.add(heading.entry());
+                    heading = null;
+                    kept.add(row.entry());
+                }
             }
         }
         ((SelectionListInvoker) list).catchup$replaceEntries(kept);
         list.setScrollAmount(0);
     }
 
-    private static boolean matches(Row row, String wanted) {
+    private static boolean matches(Row row, String wanted, String category) {
+        if (row.id().toLowerCase(Locale.ROOT).contains(wanted)
+                || category.toLowerCase(Locale.ROOT).contains(wanted)) {
+            return true;
+        }
+        if (row.key() == null) return false;
         String name = row.key().getDescriptionId();
         String description = name + ".description";
-        return row.key().getId().toLowerCase(Locale.ROOT).contains(wanted)
-                || I18n.get(name).toLowerCase(Locale.ROOT).contains(wanted)
-                || I18n.get(row.category().getDescriptionId()).toLowerCase(Locale.ROOT).contains(wanted)
+        return I18n.get(name).toLowerCase(Locale.ROOT).contains(wanted)
                 || I18n.exists(description) && I18n.get(description).toLowerCase(Locale.ROOT).contains(wanted);
     }
 
@@ -199,7 +245,13 @@ public final class InGameRulesScreen extends EditGameRulesScreen {
             @Override
             public <T extends GameRules.Value<T>> void visit(GameRules.Key<T> key, GameRules.Type<T> type) {
                 if (!now.get(key.getId()).equals(before.get(key.getId()))) {
-                    server.getGameRules().getRule(key).setFrom(edited.getRule(key), server);
+                    T rule = server.getGameRules().getRule(key);
+                    rule.setFrom(edited.getRule(key), server);
+                    // the message operators get when newer versions change a rule from this screen
+                    Component message = Component.translatable("commands.gamerule.set", key.getId(), rule.serialize());
+                    for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                        if (server.getPlayerList().isOp(player.getGameProfile())) player.sendSystemMessage(message);
+                    }
                 }
             }
         }));

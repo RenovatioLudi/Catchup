@@ -13,6 +13,8 @@ import net.minecraft.client.gui.screens.inventory.BookEditScreen;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
 import net.minecraft.client.gui.screens.inventory.JigsawBlockEditScreen;
 import net.minecraft.client.gui.screens.inventory.StructureBlockEditScreen;
+import net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen;
+import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.client.renderer.PanoramaRenderer;
 import net.minecraft.resources.ResourceLocation;
 
@@ -89,11 +91,23 @@ public final class NewMenus {
         BoxBlur.apply(Catchup.settings.menuBackgroundBlur);
     }
 
-    /** Under a list, when nothing drew a background this frame. */
+    /** Whether this frame has one of these backgrounds; a list on any other screen keeps the game's look. */
+    public static boolean listsChange() {
+        return on() && drawn;
+    }
+
+    /** Under the lists of the two screens that draw no background of their own. */
     public static void ensureBackground(GuiGraphics graphics) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (drawn || minecraft.level != null) return;
-        cover(graphics, graphics.guiWidth(), graphics.guiHeight());
+        if (drawn || !(minecraft.screen instanceof SelectWorldScreen
+                || minecraft.screen instanceof EditGameRulesScreen)) {
+            return;
+        }
+        if (minecraft.level != null) {
+            overWorld(graphics, graphics.guiWidth(), graphics.guiHeight());
+        } else {
+            cover(graphics, graphics.guiWidth(), graphics.guiHeight());
+        }
     }
 
     public static void listShade(GuiGraphics graphics, int left, int top, int right, int bottom) {

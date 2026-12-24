@@ -30,6 +30,11 @@ public abstract class ChatScreenMixin implements ChatDrafts.Screen {
     }
 
     @Override
+    public void catchup$closedForPlayer() {
+        catchup$onPurpose = false;
+    }
+
+    @Override
     public void catchup$restore(String text) {
         initial = text;
         catchup$draft = true;
@@ -52,19 +57,21 @@ public abstract class ChatScreenMixin implements ChatDrafts.Screen {
         }
     }
 
-    @Inject(method = "keyPressed", at = @At(value = "INVOKE",
-            //#if 1.20.1
-            target = "Lnet/minecraft/client/gui/screens/ChatScreen;handleChatInput(Ljava/lang/String;Z)Z"))
-            //#else
-            target = "Lnet/minecraft/client/gui/screens/ChatScreen;handleChatInput(Ljava/lang/String;Z)V"))
-            //#endif
-    private void catchup$send(int key, int scanCode, int modifiers, CallbackInfoReturnable<Boolean> cir) {
+    // at the method itself: the bed screen sends from its own key handling
+    @Inject(method = "handleChatInput", at = @At("HEAD"))
+    //#if 1.20.1
+    private void catchup$send(String line, boolean remember, CallbackInfoReturnable<Boolean> cir) {
+    //#else
+    private void catchup$send(String line, boolean remember, CallbackInfo ci) {
+    //#endif
         catchup$sent = true;
     }
 
     @Inject(method = "onEdited", at = @At("HEAD"))
     private void catchup$edited(String text, CallbackInfo ci) {
         catchup$draft = false;
+        // a screen that stays open after sending starts a new line
+        catchup$sent = false;
     }
 
     // resizing the window writes the line back into the box, which is not the player editing it

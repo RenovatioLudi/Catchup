@@ -8,7 +8,9 @@
     "ChatOptionsMixin",
     "ChatScreenMixin",
     "CommandSuggestionsMixin",
+    "ContainerScreenKeysMixin",
     "ControlsMixin",
+    "EditGameRulesAccessor",
     "EditGameRulesMixin",
     "InBedChatScreenMixin",
     "LocalPlayerMixin",
@@ -17,6 +19,7 @@
     "MouseSettingsMixin",
     "OptionsScreenMixin",
     "RecipeBookComponentMixin",
+    "RuleEntryAccessor",
     "SelectionListInvoker",
     "VideoSettingsMixin"
   ],

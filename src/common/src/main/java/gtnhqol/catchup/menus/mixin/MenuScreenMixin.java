@@ -5,6 +5,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import gtnhqol.catchup.menus.NewMenus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.DeathScreen;
+import net.minecraft.client.gui.screens.GenericDirtMessageScreen;
 import net.minecraft.client.gui.screens.ReceivingLevelScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.resources.ResourceLocation;
@@ -34,7 +36,10 @@ public abstract class MenuScreenMixin {
             target = "Lnet/minecraft/client/gui/GuiGraphics;fillGradient(IIIIII)V"))
     private void catchup$overWorld(GuiGraphics graphics, int left, int top, int right, int bottom, int from, int to,
             Operation<Void> original) {
-        if (NewMenus.on() && !NewMenus.keepsGradient((Screen) (Object) this)) {
+        if (NewMenus.on() && (Object) this instanceof DeathScreen.TitleConfirmScreen) {
+            // "Are you sure you want to quit?" after dying stays on the red of the death screen
+            graphics.fillGradient(0, 0, width, height, 0x60500000, 0xA0803030);
+        } else if (NewMenus.on() && !NewMenus.keepsGradient((Screen) (Object) this)) {
             NewMenus.overWorld(graphics, width, height);
         } else {
             original.call(graphics, left, top, right, bottom, from, to);
@@ -48,7 +53,8 @@ public abstract class MenuScreenMixin {
             int w, int h, int textureWidth, int textureHeight, Operation<Void> original) {
         if (!NewMenus.on()) {
             original.call(graphics, texture, x, y, z, u, v, w, h, textureWidth, textureHeight);
-        } else if (Minecraft.getInstance().level != null && !((Object) this instanceof ReceivingLevelScreen)) {
+        } else if (Minecraft.getInstance().level != null && !((Object) this instanceof ReceivingLevelScreen)
+                && !((Object) this instanceof GenericDirtMessageScreen)) {
             NewMenus.overWorld(graphics, width, height);
         } else {
             NewMenus.cover(graphics, width, height);

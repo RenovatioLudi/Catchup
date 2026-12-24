@@ -8,6 +8,9 @@ public final class ChatDrafts {
         /** The line is finished with (sent, or moved to another screen): nothing to keep when this one goes. */
         void catchup$done();
 
+        /** The screen is closing by itself, so an Esc pressed just before doesn't count against the line. */
+        void catchup$closedForPlayer();
+
         void catchup$restore(String text);
 
         boolean catchup$isDraft();

@@ -16,6 +16,7 @@
     "MouseSettingsMixin",
     "OptionsScreenMixin",
     "RecipeBookComponentMixin",
+    "RuleEntryAccessor",
     "SelectionListInvoker",
     "VideoSettingsMixin"
   ],

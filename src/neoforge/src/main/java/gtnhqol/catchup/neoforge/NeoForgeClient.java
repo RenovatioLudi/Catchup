@@ -47,6 +47,7 @@ public final class NeoForgeClient {
     //#if 1.21.1
 
     private static void shaders(RegisterShadersEvent event) {
+        FarClouds.setShader(null);
         try {
             event.registerShader(new ShaderInstance(event.getResourceProvider(),
                     ResourceLocation.fromNamespaceAndPath(Catchup.MODID, "clouds"),

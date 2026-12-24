@@ -18,6 +18,7 @@ public abstract class InBedChatScreenMixin {
         if (!Catchup.settings.chatDrafts) return;
         ChatDrafts.Screen chat = (ChatDrafts.Screen) this;
         if (chat.catchup$isDraft()) {
+            chat.catchup$closedForPlayer();
             Minecraft.getInstance().setScreen(null);
             ci.cancel();
         } else {

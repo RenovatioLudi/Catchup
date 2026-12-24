@@ -7,6 +7,8 @@
   "client": [
     "MenuAccessibilityMixin",
     "MenuCreateWorldMixin",
+    "MenuCreditsMixin",
+    "MenuExperimentsMixin",
     "MenuListMixin",
     "MenuScreenMixin",
     "MenuTabButtonMixin",

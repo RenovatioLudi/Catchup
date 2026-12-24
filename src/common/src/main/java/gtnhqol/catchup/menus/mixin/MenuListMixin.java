@@ -33,7 +33,7 @@ public abstract class MenuListMixin {
             target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Lnet/minecraft/resources/ResourceLocation;IIFFIIII)V"))
     private void catchup$body(GuiGraphics graphics, ResourceLocation texture, int x, int y, float u, float v, int w,
             int h, int textureWidth, int textureHeight, Operation<Void> original) {
-        if (NewMenus.on()) {
+        if (NewMenus.listsChange()) {
             NewMenus.listShade(graphics, x0, y0, x1, y1);
         } else {
             original.call(graphics, texture, x, y, u, v, w, h, textureWidth, textureHeight);
@@ -45,7 +45,7 @@ public abstract class MenuListMixin {
             target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Lnet/minecraft/resources/ResourceLocation;IIFFIIII)V"))
     private void catchup$above(GuiGraphics graphics, ResourceLocation texture, int x, int y, float u, float v, int w,
             int h, int textureWidth, int textureHeight, Operation<Void> original) {
-        if (NewMenus.on()) {
+        if (NewMenus.listsChange()) {
             NewMenus.headerLine(graphics, x0, x1, y0 - 2);
         } else {
             original.call(graphics, texture, x, y, u, v, w, h, textureWidth, textureHeight);
@@ -57,7 +57,7 @@ public abstract class MenuListMixin {
             target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Lnet/minecraft/resources/ResourceLocation;IIFFIIII)V"))
     private void catchup$below(GuiGraphics graphics, ResourceLocation texture, int x, int y, float u, float v, int w,
             int h, int textureWidth, int textureHeight, Operation<Void> original) {
-        if (NewMenus.on()) {
+        if (NewMenus.listsChange()) {
             NewMenus.footerLine(graphics, x0, x1, y1);
         } else {
             original.call(graphics, texture, x, y, u, v, w, h, textureWidth, textureHeight);
@@ -68,6 +68,6 @@ public abstract class MenuListMixin {
             target = "Lnet/minecraft/client/gui/GuiGraphics;fillGradient(Lnet/minecraft/client/renderer/RenderType;IIIIIII)V"))
     private void catchup$edges(GuiGraphics graphics, RenderType type, int left, int top, int right, int bottom,
             int from, int to, int z, Operation<Void> original) {
-        if (!NewMenus.on()) original.call(graphics, type, left, top, right, bottom, from, to, z);
+        if (!NewMenus.listsChange()) original.call(graphics, type, left, top, right, bottom, from, to, z);
     }
 }

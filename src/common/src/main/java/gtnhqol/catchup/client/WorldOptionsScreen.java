@@ -51,17 +51,12 @@ public final class WorldOptionsScreen extends Screen {
         boolean hardcore = minecraft.level.getLevelData().isHardcore();
         difficulty = OptionsScreen.createDifficultyButton(0, 0, "options.difficulty", minecraft);
         pair.addChild(difficulty, 0, 0);
-        lock = null;
-        if (!hardcore) {
-            lock = new LockIconButton(0, 0, button -> askToLock());
-            difficulty.setWidth(difficulty.getWidth() - lock.getWidth());
-            lock.setLocked(minecraft.level.getLevelData().isDifficultyLocked());
-            lock.active = !lock.isLocked();
-            difficulty.active = !lock.isLocked();
-            pair.addChild(lock, 0, 1);
-        } else {
-            difficulty.active = false;
-        }
+        lock = new LockIconButton(0, 0, button -> askToLock());
+        difficulty.setWidth(difficulty.getWidth() - lock.getWidth());
+        lock.setLocked(hardcore || minecraft.level.getLevelData().isDifficultyLocked());
+        lock.active = !lock.isLocked();
+        difficulty.active = !lock.isLocked();
+        pair.addChild(lock, 0, 1);
         grid.addChild(pair, 0, 0);
 
         Button rules = Button.builder(Component.translatable("catchup.gameRules.button"), button -> openRules())
@@ -86,7 +81,7 @@ public final class WorldOptionsScreen extends Screen {
     private void askToLock() {
         minecraft.setScreen(new ConfirmScreen(yes -> {
             minecraft.setScreen(this);
-            if (yes && minecraft.level != null && lock != null) {
+            if (yes && minecraft.level != null) {
                 minecraft.getConnection().send(new ServerboundLockDifficultyPacket(true));
                 lock.setLocked(true);
                 lock.active = false;
