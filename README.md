@@ -17,12 +17,26 @@ Fabric needs Fabric API. 26.4 has all of these already, so there is no 26.4 buil
 | Space or Enter repeats the last recipe | 1.21.2 | yes | yes | |
 | Clouds to the horizon | 1.21.6 | yes | yes | |
 | Menu backgrounds and Menu Background Blur | 1.20.5 | yes | | |
+| Repeat Recipe/Trade key | 26.4 | yes | yes | yes |
+| Inventory screens from the keyboard | 26.4 | yes | yes | yes |
+| Haze that thickens in rain | 1.21.6 | yes | yes | |
+| Soft world edge (Improved Fog) | 26.4 | yes | yes | |
+| Night vision lighting | 26.1 | yes | yes | |
+| Dimmer sunsets in rain | 1.21.11 | yes | yes | |
+| Weather Effect Radius slider | 1.21.11 | yes | yes | |
+| Resource pack search | 1.21.9 | yes | yes | |
+| Music keeps playing while paused | 1.21.6 | yes | yes | |
+| Shorter crossbow and firework tooltips | 1.21.5 | yes | yes | |
+| Low disk space warning | 1.20.5 | yes | | |
+| Names on renamed minecarts and boats | 1.20.3 | yes | | |
+| Hide Splash Texts | 1.20.3 | yes | | |
 
 The new options are in the settings screens where newer Minecraft has them. Every feature also has its own switch,
 on the mod's config screen (Forge and NeoForge mod list, or Mod Menu on Fabric) and in `config/catchup.properties`.
 
 Game rules can be edited in a world you host with cheats on, not on a remote server. With Sodium or Embeddium, or
-while a shader pack is on, the clouds are left alone.
+while a shader pack is on, the clouds and fog are left alone. Repeat Recipe/Trade is on R, as in 26.4. JEI and NEI
+use R for recipes, so rebind one of them. From the keyboard, the creative tabs still need the mouse.
 
 ## Building
 

@@ -23,6 +23,8 @@ public final class Settings {
 
     public boolean f3Screen = true;
     public int f3Scale = -1;
+    public boolean repeatKey = true;
+    public boolean keyboardInventory = true;
     //#if <=1.21.1
     public boolean gameRules = true;
     public boolean chatDrafts = true;
@@ -34,10 +36,25 @@ public final class Settings {
     public boolean repeatLastRecipe = true;
     public boolean cloudsToHorizon = true;
     public int cloudDistance = 128;
+    public boolean weatherRadiusOption = true;
+    /** 0 until the slider is moved: the game's own radius, which goes by the graphics setting. */
+    public int weatherRadius = 0;
+    public boolean packSearch = true;
+    public boolean musicWhilePaused = true;
+    public boolean compactTooltips = true;
+    public boolean newerFog = true;
+    public boolean improvedFogOption = true;
+    public boolean improvedFog = true;
+    public boolean nightVisionLight = true;
+    public boolean rainSunset = true;
     //#endif
     //#if 1.20.1
     public boolean newerMenus = true;
     public int menuBackgroundBlur = 5;
+    public boolean lowDiskWarning = true;
+    public boolean vehicleNames = true;
+    public boolean hideSplashOption = true;
+    public boolean hideSplashTexts = false;
     //#endif
 
     private final Path file;
@@ -74,6 +91,8 @@ public final class Settings {
     private void apply(Properties p) {
         f3Screen = bool(p, "f3Screen", f3Screen);
         f3Scale = number(p, "f3Scale", f3Scale, -1, 16);
+        repeatKey = bool(p, "repeatKey", repeatKey);
+        keyboardInventory = bool(p, "keyboardInventory", keyboardInventory);
         //#if <=1.21.1
         gameRules = bool(p, "gameRules", gameRules);
         chatDrafts = bool(p, "chatDrafts", chatDrafts);
@@ -85,10 +104,24 @@ public final class Settings {
         repeatLastRecipe = bool(p, "repeatLastRecipe", repeatLastRecipe);
         cloudsToHorizon = bool(p, "cloudsToHorizon", cloudsToHorizon);
         cloudDistance = number(p, "cloudDistance", cloudDistance, 2, 128);
+        weatherRadiusOption = bool(p, "weatherRadiusOption", weatherRadiusOption);
+        weatherRadius = number(p, "weatherRadius", weatherRadius, 0, 10);
+        packSearch = bool(p, "packSearch", packSearch);
+        musicWhilePaused = bool(p, "musicWhilePaused", musicWhilePaused);
+        compactTooltips = bool(p, "compactTooltips", compactTooltips);
+        newerFog = bool(p, "newerFog", newerFog);
+        improvedFogOption = bool(p, "improvedFogOption", improvedFogOption);
+        improvedFog = bool(p, "improvedFog", improvedFog);
+        nightVisionLight = bool(p, "nightVisionLight", nightVisionLight);
+        rainSunset = bool(p, "rainSunset", rainSunset);
         //#endif
         //#if 1.20.1
         newerMenus = bool(p, "newerMenus", newerMenus);
         menuBackgroundBlur = number(p, "menuBackgroundBlur", menuBackgroundBlur, 0, 10);
+        lowDiskWarning = bool(p, "lowDiskWarning", lowDiskWarning);
+        vehicleNames = bool(p, "vehicleNames", vehicleNames);
+        hideSplashOption = bool(p, "hideSplashOption", hideSplashOption);
+        hideSplashTexts = bool(p, "hideSplashTexts", hideSplashTexts);
         //#endif
     }
 
@@ -177,7 +210,13 @@ public final class Settings {
                 "f3Screen=" + f3Screen,
                 "# Size of the F3 text: -1 as your GUI scale, 0 half the largest that fits, 1-16 that size. Never",
                 "# larger than your GUI scale. From 26.3 the game has its own setting, which applies instead.",
-                "f3Scale=" + f3Scale));
+                "f3Scale=" + f3Scale,
+                "",
+                "# The \"Repeat Recipe/Trade\" key under Controls (R).",
+                "repeatKey=" + repeatKey,
+                "",
+                "# Arrow keys and Tab move between slots in containers, Space and Enter click them.",
+                "keyboardInventory=" + keyboardInventory));
         //#if <=1.21.1
         lines.addAll(List.of(
                 "",
@@ -204,7 +243,33 @@ public final class Settings {
                 "# Clouds reach the horizon. Left to Sodium or Embeddium when one is installed.",
                 "cloudsToHorizon=" + cloudsToHorizon,
                 "# \"Cloud Distance\" under Video Settings, in chunks (2-128).",
-                "cloudDistance=" + cloudDistance));
+                "cloudDistance=" + cloudDistance,
+                "",
+                "# \"Weather Effect Radius\" under Video Settings (3-10; 0 leaves the game's own).",
+                "weatherRadiusOption=" + weatherRadiusOption,
+                "weatherRadius=" + weatherRadius,
+                "",
+                "# A search box on the resource and data pack screens.",
+                "packSearch=" + packSearch,
+                "",
+                "# Music keeps playing while the game is paused.",
+                "musicWhilePaused=" + musicWhilePaused,
+                "",
+                "# Crossbow and firework tooltips count equal entries instead of repeating them.",
+                "compactTooltips=" + compactTooltips,
+                "",
+                "# Light haze with distance, thicker in rain.",
+                "newerFog=" + newerFog,
+                "",
+                "# \"Improved Fog\" under Video Settings: the world's edge fades into the sky behind it.",
+                "improvedFogOption=" + improvedFogOption,
+                "improvedFog=" + improvedFog,
+                "",
+                "# Night vision lifts dark places to gray instead of brightening every color.",
+                "nightVisionLight=" + nightVisionLight,
+                "",
+                "# Sunrise and sunset colors dim in rain and thunder.",
+                "rainSunset=" + rainSunset));
         //#endif
         //#if 1.20.1
         lines.addAll(List.of(
@@ -212,7 +277,17 @@ public final class Settings {
                 "# The menu backgrounds of 1.20.5 and later.",
                 "newerMenus=" + newerMenus,
                 "# \"Menu Background Blur\" under Accessibility Settings (0-10, 0 is off).",
-                "menuBackgroundBlur=" + menuBackgroundBlur));
+                "menuBackgroundBlur=" + menuBackgroundBlur,
+                "",
+                "# A warning when the disk is nearly full.",
+                "lowDiskWarning=" + lowDiskWarning,
+                "",
+                "# Renamed minecarts, boats and other objects show their name when looked at.",
+                "vehicleNames=" + vehicleNames,
+                "",
+                "# \"Hide Splash Texts\" under Accessibility Settings.",
+                "hideSplashOption=" + hideSplashOption,
+                "hideSplashTexts=" + hideSplashTexts));
         //#endif
         return lines;
     }

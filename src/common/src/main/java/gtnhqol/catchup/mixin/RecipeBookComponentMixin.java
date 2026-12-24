@@ -1,6 +1,9 @@
 package gtnhqol.catchup.mixin;
 
 import gtnhqol.catchup.Catchup;
+import gtnhqol.catchup.client.KeyButton;
+import gtnhqol.catchup.client.KeySlot;
+import gtnhqol.catchup.client.Keys;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.recipebook.GhostRecipe;
@@ -22,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Space or Enter in the open recipe book places the recipe clicked last once more. */
+/** Space, Enter or the repeat key in the open recipe book places the recipe clicked last once more. */
 @Mixin(RecipeBookComponent.class)
 public abstract class RecipeBookComponentMixin {
 
@@ -51,16 +54,30 @@ public abstract class RecipeBookComponentMixin {
 
     // at RETURN, so that Esc, the search box and the chat key have had the key first
     @Inject(method = "keyPressed", at = @At("RETURN"), cancellable = true)
-    private void catchup$repeat(int key, int scanCode, int modifiers, CallbackInfoReturnable<Boolean> cir) {
-        // Space, Enter, keypad Enter
-        if (cir.getReturnValueZ() || (key != 32 && key != 257 && key != 335)) return;
-        if (!Catchup.settings.repeatLastRecipe || catchup$recipe == null) return;
-        if (!isVisible() || minecraft.player == null || minecraft.player.isSpectator()) return;
+    private void catchup$repeatKey(int key, int scanCode, int modifiers, CallbackInfoReturnable<Boolean> cir) {
+        if (cir.getReturnValueZ()) return;
+        // Space, Enter, keypad Enter; or the Repeat Recipe/Trade key
+        boolean selection = Catchup.settings.repeatLastRecipe && (key == 32 || key == 257 || key == 335)
+                && KeySlot.focused() == null && KeyButton.focused() == null;
+        if (!selection && !(Keys.repeatOn() && Keys.repeat().matches(key, scanCode))) return;
+        if (catchup$repeat()) cir.setReturnValue(true);
+    }
+
+    @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
+    private void catchup$repeatButton(double x, double y, int button, CallbackInfoReturnable<Boolean> cir) {
+        if (Keys.repeatOn() && Keys.repeat().matchesMouse(button) && catchup$repeat()) cir.setReturnValue(true);
+    }
+
+    /** Places the recipe clicked last once more; true when that used the input up. */
+    @Unique
+    private boolean catchup$repeat() {
+        if (catchup$recipe == null) return false;
+        if (!isVisible() || minecraft.player == null || minecraft.player.isSpectator()) return false;
         minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
-        if (!catchup$collection.isCraftable(catchup$recipe) && ghostRecipe.getRecipe() == catchup$recipe) return;
+        if (!catchup$collection.isCraftable(catchup$recipe) && ghostRecipe.getRecipe() == catchup$recipe) return false;
         ghostRecipe.clear();
         minecraft.gameMode.handlePlaceRecipe(minecraft.player.containerMenu.containerId, catchup$recipe,
                 Screen.hasShiftDown());
-        cir.setReturnValue(true);
+        return true;
     }
 }

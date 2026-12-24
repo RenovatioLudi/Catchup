@@ -9,6 +9,14 @@ public final class ClientCompat {
     private ClientCompat() {
     }
 
+    public static Screen screen() {
+        //#if <=26.1.2
+        return Minecraft.getInstance().screen;
+        //#else
+        return Minecraft.getInstance().gui.screen();
+        //#endif
+    }
+
     public static void setScreen(Screen screen) {
         //#if <=26.1.2
         Minecraft.getInstance().setScreen(screen);

@@ -1,12 +1,19 @@
 package gtnhqol.catchup.fabric;
 
 import gtnhqol.catchup.Catchup;
+import gtnhqol.catchup.client.Keys;
+//#if <=1.21.1
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+//#else
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+//#endif
 import gtnhqol.catchup.f3.F3;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
 //#if <=1.21.1
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import gtnhqol.catchup.client.Clouds;
+import gtnhqol.catchup.client.Fog;
 import gtnhqol.catchup.clouds.FarClouds;
 import gtnhqol.catchup.f3.legacy.LegacyF3;
 import net.fabricmc.fabric.api.client.rendering.v1.CoreShaderRegistrationCallback;
@@ -25,7 +32,17 @@ public final class FabricClient implements ClientModInitializer {
         FabricLoader loader = FabricLoader.getInstance();
         Catchup.init(loader.getConfigDir());
         Catchup.load("the F3 panels", () -> F3.init(loader.isModLoaded("f3backport")));
+        Catchup.load("the repeat key", () -> {
+            if (Keys.repeatOn()) {
+                //#if <=1.21.1
+                KeyBindingHelper.registerKeyBinding(Keys.repeat());
+                //#else
+                KeyMappingHelper.registerKeyMapping(Keys.repeat());
+                //#endif
+            }
+        });
         //#if <=1.21.1
+        Fog.otherRenderer = loader.isModLoaded("sodium") || loader.isModLoaded("vulkanmod");
         Catchup.load("the F3 entries shown with F3 closed", () ->
                 HudRenderCallback.EVENT.register((graphics, delta) -> LegacyF3.drawAlwaysOn(graphics, 0F)));
         Catchup.load("the clouds", () -> {

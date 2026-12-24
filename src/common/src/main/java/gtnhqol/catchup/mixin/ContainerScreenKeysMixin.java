@@ -1,5 +1,6 @@
 package gtnhqol.catchup.mixin;
 
+import gtnhqol.catchup.client.Keys;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CraftingScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -21,7 +22,8 @@ public abstract class ContainerScreenKeysMixin {
     private void catchup$recipeKeys(int key, int scanCode, int modifiers, CallbackInfoReturnable<Boolean> cir) {
         Object self = this;
         // Space, Enter, keypad Enter
-        if ((key != 32 && key != 257 && key != 335)
+        boolean repeat = Keys.repeatOn() && Keys.repeat().matches(key, scanCode);
+        if ((key != 32 && key != 257 && key != 335 && !repeat)
                 || !(self instanceof InventoryScreen || self instanceof CraftingScreen)) {
             return;
         }

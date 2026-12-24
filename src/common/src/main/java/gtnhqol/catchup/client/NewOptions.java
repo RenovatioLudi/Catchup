@@ -52,7 +52,28 @@ public final class NewOptions {
                 chunks -> Catchup.settings.set("cloudDistance", chunks));
     }
 
+    public static OptionInstance<Integer> weatherRadius() {
+        return new OptionInstance<>("catchup.options.weatherRadius",
+                OptionInstance.cachedConstantTooltip(Component.translatable("catchup.options.weatherRadius.tooltip")),
+                (caption, blocks) -> Options.genericValueLabel(caption,
+                        Component.translatable("catchup.options.blocks", blocks)),
+                new OptionInstance.IntRange(Weather.MIN, Weather.MAX), Weather.shown(),
+                blocks -> Catchup.settings.set("weatherRadius", blocks));
+    }
+
+    public static OptionInstance<Boolean> improvedFog() {
+        return OptionInstance.createBoolean("catchup.options.improvedFog",
+                OptionInstance.cachedConstantTooltip(Component.translatable("catchup.options.improvedFog.tooltip")),
+                Catchup.settings.improvedFog, value -> Catchup.settings.set("improvedFog", value));
+    }
+
     //#if 1.20.1
+    public static OptionInstance<Boolean> hideSplashTexts() {
+        return OptionInstance.createBoolean("catchup.options.hideSplashTexts",
+                OptionInstance.cachedConstantTooltip(Component.translatable("catchup.options.hideSplashTexts.tooltip")),
+                Catchup.settings.hideSplashTexts, on -> Catchup.settings.set("hideSplashTexts", on));
+    }
+
     public static OptionInstance<Integer> menuBackgroundBlur() {
         return new OptionInstance<>("catchup.options.menuBlur",
                 OptionInstance.cachedConstantTooltip(Component.translatable("catchup.options.menuBlur.tooltip")),
@@ -64,8 +85,14 @@ public final class NewOptions {
 
     /** Before "Text Background Opacity", where 1.20.5 has it. */
     public static OptionInstance<?>[] accessibility(OptionInstance<?>[] list) {
-        return Catchup.settings.newerMenus
-                ? insert(list, options().textBackgroundOpacity(), menuBackgroundBlur()) : list;
+        if (Catchup.settings.newerMenus) {
+            list = insert(list, options().textBackgroundOpacity(), menuBackgroundBlur());
+        }
+        if (Catchup.settings.hideSplashOption) {
+            // after "Panorama Scroll Speed", the last one here
+            list = insert(list, null, hideSplashTexts());
+        }
+        return list;
     }
 
     //#endif
@@ -101,10 +128,13 @@ public final class NewOptions {
     }
 
     public static OptionInstance<?>[] video(OptionInstance<?>[] list) {
-        if (!Catchup.settings.cloudsToHorizon || !Clouds.available()) return list;
-        // after the Clouds option
-        int at = Arrays.asList(list).indexOf(options().cloudStatus());
-        OptionInstance<?> next = at >= 0 && at + 1 < list.length ? list[at + 1] : null;
-        return insert(list, next, cloudDistance());
+        // after the Clouds option, in 26.4's order: Cloud Distance, then Weather Effect Radius
+        int clouds = Arrays.asList(list).indexOf(options().cloudStatus());
+        OptionInstance<?> next = clouds >= 0 && clouds + 1 < list.length ? list[clouds + 1] : null;
+        if (Catchup.settings.cloudsToHorizon && Clouds.available()) list = insert(list, next, cloudDistance());
+        if (Catchup.settings.weatherRadiusOption) list = insert(list, next, weatherRadius());
+        // last but one in 26.4, and the last one here
+        if (Catchup.settings.improvedFogOption && !Fog.otherRenderer) list = insert(list, null, improvedFog());
+        return list;
     }
 }

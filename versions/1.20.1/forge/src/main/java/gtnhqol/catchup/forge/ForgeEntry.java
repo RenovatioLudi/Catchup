@@ -3,7 +3,9 @@ package gtnhqol.catchup.forge;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import gtnhqol.catchup.Catchup;
 import gtnhqol.catchup.client.Clouds;
+import gtnhqol.catchup.client.Fog;
 import gtnhqol.catchup.client.ConfigScreen;
+import gtnhqol.catchup.client.Keys;
 import gtnhqol.catchup.clouds.FarClouds;
 import gtnhqol.catchup.f3.F3;
 import gtnhqol.catchup.f3.legacy.LegacyF3;
@@ -14,6 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.RegisterShadersEvent;
 import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.common.MinecraftForge;
@@ -47,6 +50,10 @@ public final class ForgeEntry {
             ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
                     () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new ConfigScreen(parent)));
             Catchup.load("the F3 panels", Client::f3);
+            Catchup.load("the repeat key", () -> modBus.addListener((RegisterKeyMappingsEvent e) -> {
+                if (Keys.repeatOn()) e.register(Keys.repeat());
+            }));
+            Fog.otherRenderer = ModList.get().isLoaded("embeddium") || ModList.get().isLoaded("rubidium");
             Catchup.load("the clouds", () -> {
                 Clouds.init(ModList.get().isLoaded("embeddium") || ModList.get().isLoaded("rubidium"));
                 modBus.addListener(Client::shaders);

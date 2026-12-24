@@ -3,7 +3,19 @@
   "minVersion": "0.8",
   "package": "gtnhqol.catchup.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": [],
+  "client": [
+    "AnvilKeysMixin",
+    "ContainerScreenInputMixin",
+    "CreativeKeysMixin",
+    "EnchantmentKeysMixin",
+    "KeyboardCursorMixin",
+    "KeyboardSlotsMixin",
+    "LoomKeysMixin",
+    "MerchantScreenMixin",
+    "RecipeBookKeyMixin",
+    "StonecutterKeysMixin",
+    "TooltipPlaceMixin"
+  ],
   "injectors": {
     "defaultRequire": 0
   }

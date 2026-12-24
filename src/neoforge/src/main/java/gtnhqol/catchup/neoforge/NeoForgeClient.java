@@ -2,6 +2,9 @@ package gtnhqol.catchup.neoforge;
 
 import gtnhqol.catchup.Catchup;
 import gtnhqol.catchup.client.ConfigScreen;
+import gtnhqol.catchup.client.Keys;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import gtnhqol.catchup.f3.F3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModContainer;
@@ -12,12 +15,12 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 //#if 1.21.1
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import gtnhqol.catchup.client.Clouds;
+import gtnhqol.catchup.client.Fog;
 import gtnhqol.catchup.clouds.FarClouds;
 import gtnhqol.catchup.f3.legacy.LegacyF3;
 import java.io.IOException;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -27,15 +30,15 @@ import net.neoforged.neoforge.common.NeoForge;
 @Mod(value = Catchup.MODID, dist = Dist.CLIENT)
 public final class NeoForgeClient {
 
-    //#if 1.21.1
     public NeoForgeClient(ModContainer container, IEventBus modBus) {
-    //#else
-    public NeoForgeClient(ModContainer container) {
-    //#endif
         Catchup.init(FMLPaths.CONFIGDIR.get());
         container.registerExtensionPoint(IConfigScreenFactory.class, (mod, parent) -> new ConfigScreen(parent));
         Catchup.load("the F3 panels", () -> F3.init(ModList.get().isLoaded("f3backport")));
+        Catchup.load("the repeat key", () -> modBus.addListener((RegisterKeyMappingsEvent e) -> {
+            if (Keys.repeatOn()) e.register(Keys.repeat());
+        }));
         //#if 1.21.1
+        Fog.otherRenderer = ModList.get().isLoaded("sodium") || ModList.get().isLoaded("embeddium");
         Catchup.load("the F3 entries shown with F3 closed", () -> NeoForge.EVENT_BUS.addListener(
                 (RenderGuiEvent.Post e) -> LegacyF3.drawAlwaysOn(e.getGuiGraphics(), 0F)));
         Catchup.load("the clouds", () -> {
