@@ -14,8 +14,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** The background every menu asks for. Calls are wrapped, not replaced, so other mods' wraps still take part. */
-@Mixin(Screen.class)
+/**
+ * The background every menu asks for. Calls are wrapped, not replaced, and the priority is below the default so that
+ * these wraps sit inside other mods': a mod that leaves the background out (Offscreen, in its windows) still can.
+ */
+@Mixin(value = Screen.class, priority = 900)
 public abstract class MenuScreenMixin {
 
     @Shadow public int width;
