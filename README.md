@@ -1,7 +1,7 @@
 # Catchup
 
-Features from newer Minecraft, brought back to older versions. Client side only, for Minecraft 1.20.1 (Forge,
-Fabric), 1.21.1, 26.1.2, 26.2 and 26.3 (NeoForge, Fabric). Not affiliated with Mojang or the GTNH team.
+Features from newer Minecraft, brought back to older versions, for Minecraft 1.20.1 (Forge, Fabric), 1.21.1,
+26.1.2, 26.2 and 26.3 (NeoForge, Fabric). Not affiliated with Mojang or the GTNH team.
 
 Fabric needs Fabric API. 26.4 has all of these already, so there is no 26.4 build.
 
@@ -30,6 +30,15 @@ Fabric needs Fabric API. 26.4 has all of these already, so there is no 26.4 buil
 | Low disk space warning | 1.20.5 | yes | | |
 | Names on renamed minecarts and boats | 1.20.3 | yes | | |
 | Hide Splash Texts | 1.20.3 | yes | | |
+| Sneaking onto slime takes no fall damage * | 1.21.2 | yes | yes | |
+| Ender pearls keep chunks loaded * | 1.21.2 | yes | yes | |
+| Shears cut leads and take off saddles, horse armor and carpets * | 1.21.6 | yes | yes | |
+| Tie led mobs to another mob * | 1.21.6 | yes | yes | |
+| Horses, donkeys and mules eat carrots * | 1.21.6 | yes | yes | |
+
+\* These change the game's rules. In single player they just work. In multiplayer the server needs Catchup, and
+the server's `config/catchup.properties` decides; players don't need it for these. Everything else only needs
+Catchup on your own game.
 
 The new options are in the settings screens where newer Minecraft has them. Every feature also has its own switch,
 on the mod's config screen (Forge and NeoForge mod list, or Mod Menu on Fabric) and in `config/catchup.properties`.

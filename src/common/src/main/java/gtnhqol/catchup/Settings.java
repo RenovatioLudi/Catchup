@@ -47,6 +47,12 @@ public final class Settings {
     public boolean improvedFog = true;
     public boolean nightVisionLight = true;
     public boolean rainSunset = true;
+    // the rest change the game's rules: the server's (or the host's) settings count
+    public boolean slimeSneak = true;
+    public boolean pearlChunks = true;
+    public boolean shearsCut = true;
+    public boolean leashMobs = true;
+    public boolean horseCarrots = true;
     //#endif
     //#if 1.20.1
     public boolean newerMenus = true;
@@ -114,6 +120,11 @@ public final class Settings {
         improvedFog = bool(p, "improvedFog", improvedFog);
         nightVisionLight = bool(p, "nightVisionLight", nightVisionLight);
         rainSunset = bool(p, "rainSunset", rainSunset);
+        slimeSneak = bool(p, "slimeSneak", slimeSneak);
+        pearlChunks = bool(p, "pearlChunks", pearlChunks);
+        shearsCut = bool(p, "shearsCut", shearsCut);
+        leashMobs = bool(p, "leashMobs", leashMobs);
+        horseCarrots = bool(p, "horseCarrots", horseCarrots);
         //#endif
         //#if 1.20.1
         newerMenus = bool(p, "newerMenus", newerMenus);
@@ -269,7 +280,23 @@ public final class Settings {
                 "nightVisionLight=" + nightVisionLight,
                 "",
                 "# Sunrise and sunset colors dim in rain and thunder.",
-                "rainSunset=" + rainSunset));
+                "rainSunset=" + rainSunset,
+                "",
+                "# The rest change the game's rules. In multiplayer the server needs Catchup, and its file counts.",
+                "# Sneaking onto slime takes no fall damage.",
+                "slimeSneak=" + slimeSneak,
+                "",
+                "# Thrown ender pearls keep their chunk loaded and stay yours through a relog.",
+                "pearlChunks=" + pearlChunks,
+                "",
+                "# Shears cut leads and take off saddles, horse armor and llama carpets.",
+                "shearsCut=" + shearsCut,
+                "",
+                "# Sneak-click a mob to tie the mobs you're leading to it; a lead takes them back.",
+                "leashMobs=" + leashMobs,
+                "",
+                "# Horses, donkeys and mules eat carrots.",
+                "horseCarrots=" + horseCarrots));
         //#endif
         //#if 1.20.1
         lines.addAll(List.of(

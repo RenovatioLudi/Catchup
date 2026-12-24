@@ -1,0 +1,23 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "gtnhqol.catchup.gameplay.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EnderPearlMixin",
+    "HolderInteractMixin",
+    "HorseCarrotMixin",
+    "HorseInventoryAccessor",
+    "MobInteractMixin",
+    "PearlLoginMixin",
+    "PearlPlayerMixin",
+    "PigSteeringAccessor",
+    "ProjectileOwnerAccessor",
+    "ShearsDispenserMixin",
+    "SlimeBlockMixin",
+    "StriderSteeringAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

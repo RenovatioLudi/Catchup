@@ -10,7 +10,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 //#if 1.21.1
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -26,12 +25,11 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.common.NeoForge;
 //#endif
 
-/** The NeoForge entry point: a client-only mod (it does nothing on a dedicated server). */
+/** The NeoForge entry point on a client. */
 @Mod(value = Catchup.MODID, dist = Dist.CLIENT)
 public final class NeoForgeClient {
 
     public NeoForgeClient(ModContainer container, IEventBus modBus) {
-        Catchup.init(FMLPaths.CONFIGDIR.get());
         container.registerExtensionPoint(IConfigScreenFactory.class, (mod, parent) -> new ConfigScreen(parent));
         Catchup.load("the F3 panels", () -> F3.init(ModList.get().isLoaded("f3backport")));
         Catchup.load("the repeat key", () -> modBus.addListener((RegisterKeyMappingsEvent e) -> {

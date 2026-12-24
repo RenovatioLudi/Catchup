@@ -40,6 +40,7 @@ mixin {
     config "${mod_id}.f3.mixins.json"
     config "${mod_id}.clouds.mixins.json"
     config "${mod_id}.menus.mixins.json"
+    config "${mod_id}.gameplay.mixins.json"
 }
 
 dependencies {
@@ -55,7 +56,7 @@ dependencies {
 }
 
 tasks.named('jar', Jar) {
-    manifest.attributes(['MixinConfigs': "${mod_id}.mixins.json,${mod_id}.f3.mixins.json,${mod_id}.clouds.mixins.json,${mod_id}.menus.mixins.json"])
+    manifest.attributes(['MixinConfigs': "${mod_id}.mixins.json,${mod_id}.f3.mixins.json,${mod_id}.clouds.mixins.json,${mod_id}.menus.mixins.json,${mod_id}.gameplay.mixins.json"])
 }
 
 // Fills ${...} in mods.toml from gradle.properties

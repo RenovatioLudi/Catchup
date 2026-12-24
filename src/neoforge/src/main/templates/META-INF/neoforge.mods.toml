@@ -45,3 +45,6 @@ config="catchup.clouds.mixins.json"
 
 [[mixins]]
 config="catchup.menus.mixins.json"
+
+[[mixins]]
+config="catchup.gameplay.mixins.json"

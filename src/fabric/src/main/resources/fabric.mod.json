@@ -7,12 +7,13 @@
   "authors": ["${mod_authors}"],
   "contributors": ["GT New Horizons Team (Angelica, whose F3 screen this follows)"],
   "license": "${mod_license}",
-  "environment": "client",
+  "environment": "*",
   "entrypoints": {
+    "main": ["gtnhqol.catchup.fabric.FabricMain"],
     "client": ["gtnhqol.catchup.fabric.FabricClient"],
     "modmenu": ["gtnhqol.catchup.fabric.ModMenuEntry"]
   },
-  "mixins": ["catchup.mixins.json", "catchup.f3.mixins.json", "catchup.clouds.mixins.json", "catchup.menus.mixins.json", "catchup.fabric.mixins.json"],
+  "mixins": ["catchup.mixins.json", "catchup.f3.mixins.json", "catchup.clouds.mixins.json", "catchup.menus.mixins.json", "catchup.gameplay.mixins.json", "catchup.fabric.mixins.json"],
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
     "minecraft": "${minecraft_dependency}",

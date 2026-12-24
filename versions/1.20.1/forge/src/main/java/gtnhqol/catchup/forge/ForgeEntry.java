@@ -31,7 +31,7 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.network.NetworkConstants;
 
-/** The Forge 1.20.1 entry point. Client-only: on a dedicated server it does nothing. */
+/** The Forge 1.20.1 entry point. A dedicated server only reads the settings, for the changes to the game's rules. */
 @Mod(Catchup.MODID)
 public final class ForgeEntry {
 
@@ -39,6 +39,7 @@ public final class ForgeEntry {
         // a server may have the mod or not: either way anyone can join
         ModLoadingContext.get().registerExtensionPoint(IExtensionPoint.DisplayTest.class,
                 () -> new IExtensionPoint.DisplayTest(() -> NetworkConstants.IGNORESERVERONLY, (a, b) -> true));
+        Catchup.init(FMLPaths.CONFIGDIR.get());
         if (FMLEnvironment.dist != Dist.CLIENT) return;
         Client.init(FMLJavaModLoadingContext.get().getModEventBus());
     }
@@ -46,7 +47,6 @@ public final class ForgeEntry {
     /** Kept in its own class so a server never loads the client classes it names. */
     private static final class Client {
         static void init(IEventBus modBus) {
-            Catchup.init(FMLPaths.CONFIGDIR.get());
             ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
                     () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new ConfigScreen(parent)));
             Catchup.load("the F3 panels", Client::f3);

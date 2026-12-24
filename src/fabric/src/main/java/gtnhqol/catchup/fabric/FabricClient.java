@@ -30,7 +30,6 @@ public final class FabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         FabricLoader loader = FabricLoader.getInstance();
-        Catchup.init(loader.getConfigDir());
         Catchup.load("the F3 panels", () -> F3.init(loader.isModLoaded("f3backport")));
         Catchup.load("the repeat key", () -> {
             if (Keys.repeatOn()) {

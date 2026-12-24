@@ -38,6 +38,7 @@ common/src/main/java/gtnhqol/catchup/mixin/BoatDispenserMixin.java 1.20.1
 common/src/main/java/gtnhqol/catchup/mixin/ChunkFailureMixin.java 1.20.1
 common/src/main/java/gtnhqol/catchup/mixin/ 1.20.1 1.21.1
 common/src/main/java/gtnhqol/catchup/clouds/ 1.20.1 1.21.1
+common/src/main/java/gtnhqol/catchup/gameplay/ 1.20.1 1.21.1
 common/src/main/java/gtnhqol/catchup/menus/ 1.20.1
 common/src/main/java/gtnhqol/catchup/client/NewOptions.java 1.20.1 1.21.1
 common/src/main/java/gtnhqol/catchup/client/Weather.java 1.20.1 1.21.1

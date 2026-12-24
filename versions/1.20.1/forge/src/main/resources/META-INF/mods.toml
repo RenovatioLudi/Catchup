@@ -17,13 +17,13 @@ Features from newer Minecraft, brought back to older versions, each with its own
     mandatory=true
     versionRange="${forge_version_range}"
     ordering="NONE"
-    side="CLIENT"
+    side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="minecraft"
     mandatory=true
     versionRange="${minecraft_version_range}"
     ordering="NONE"
-    side="CLIENT"
+    side="BOTH"
 
 # NEI Rewrite: optional. Load after it when it is installed.
