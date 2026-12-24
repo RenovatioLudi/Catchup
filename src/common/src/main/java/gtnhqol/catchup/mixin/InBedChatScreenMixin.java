@@ -15,8 +15,7 @@ public abstract class InBedChatScreenMixin {
 
     @Inject(method = "onPlayerWokeUp", at = @At("HEAD"), cancellable = true)
     private void catchup$wake(CallbackInfo ci) {
-        if (!Catchup.settings.chatDrafts) return;
-        ChatDrafts.Screen chat = (ChatDrafts.Screen) this;
+        if (!Catchup.settings.chatDrafts || !((Object) this instanceof ChatDrafts.Screen chat)) return;
         if (chat.catchup$isDraft()) {
             chat.catchup$closedForPlayer();
             Minecraft.getInstance().setScreen(null);

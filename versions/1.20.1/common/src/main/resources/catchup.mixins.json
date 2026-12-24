@@ -4,11 +4,13 @@
   "package": "gtnhqol.catchup.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "catchup.refmap.json",
-  "client": [
-    "AnvilKeysMixin",
+  "mixins": [
     "BoatDispenserMixin",
     "BoatDropMixin",
-    "BoatItemMixin",
+    "BoatItemMixin"
+  ],
+  "client": [
+    "AnvilKeysMixin",
     "CategoryRuleEntryAccessor",
     "ChatOptionsMixin",
     "ChatScreenMixin",

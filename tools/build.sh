@@ -6,7 +6,7 @@
 # On success the dev jars are copied to dist/dev/<modid>-DEV-<mc>-<loader>.jar (override the folder with QOL_DEV_DIR).
 # Those are the jars to drop into a test instance; the release jars stay in Versions/<mc>/<loader>/build/libs.
 #
-# Gradle runs --offline: run one build without it first on a fresh machine.
+# Extra Gradle arguments go in GRADLE_ARGS, for example GRADLE_ARGS=--offline.
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 MODID=$(sed -n 's/^mod_id *= *//p' "$ROOT/src/gradle.properties" | tr -d '[:space:]')
@@ -48,7 +48,7 @@ build_one() {  # $1 tree; writes $LOGS/<tree>.log and $LOGS/<tree>.rc
   dir=$ROOT/$(dir_of "$tree")
   : >"$LOGS/$tree.log"
   if ! python3 "$ROOT/tools/sync.py" "$tree" >>"$LOGS/$tree.log" 2>&1; then echo SYNC >"$LOGS/$tree.rc"; return; fi
-  ( cd "$dir" && ./gradlew --offline $(tasks_of "$tree") ) >>"$LOGS/$tree.log" 2>&1
+  ( cd "$dir" && ./gradlew ${GRADLE_ARGS:-} $(tasks_of "$tree") ) >>"$LOGS/$tree.log" 2>&1
   rc=$?
   if [ $rc -eq 0 ]; then publish_dev "$tree" "$dir" || rc=1; fi
   echo $rc >"$LOGS/$tree.rc"

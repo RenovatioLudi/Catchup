@@ -37,15 +37,17 @@ Fabric needs Fabric API. 26.4 has all of these already, so there is no 26.4 buil
 | Horses, donkeys and mules eat carrots * | 1.21.6 | yes | yes | |
 
 \* These change the game's rules. In single player they just work. In multiplayer the server needs Catchup, and
-the server's `config/catchup.properties` decides; players don't need it for these. Everything else only needs
+the server's `config/catchup.properties` decides; players don't need it for these. A renamed boat keeping its name
+when it is placed or broken is also up to the server, so it needs Catchup there too. Everything else only needs
 Catchup on your own game.
 
 The new options are in the settings screens where newer Minecraft has them. Every feature also has its own switch,
 on the mod's config screen (Forge and NeoForge mod list, or Mod Menu on Fabric) and in `config/catchup.properties`.
 
 Game rules can be edited in a world you host with cheats on, not on a remote server. With Sodium or Embeddium, or
-while a shader pack is on, the clouds and fog are left alone. Repeat Recipe/Trade is on R, as in 26.4. With JEI or NEI, R over an item opens
-its recipe as usual, and R elsewhere repeats. From the keyboard, the creative tabs still need the mouse.
+while a shader pack is on, the clouds and fog are left alone. Repeat Recipe/Trade is on R, as in 26.4. With JEI or
+NEI, R over an item opens its recipe as usual, and R elsewhere repeats. From the keyboard, the creative tabs and the
+recipe book's tabs and buttons still need the mouse.
 
 ## Building
 

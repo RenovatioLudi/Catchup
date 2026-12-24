@@ -1,5 +1,6 @@
 package gtnhqol.catchup.mixin;
 
+import com.google.common.collect.Multimap;
 import com.mojang.blaze3d.audio.Channel;
 import gtnhqol.catchup.Catchup;
 import java.util.Map;
@@ -20,6 +21,8 @@ public abstract class SoundEngineMixin {
 
     @Shadow private boolean loaded;
     @Shadow @Final private Map<SoundInstance, ChannelAccess.ChannelHandle> instanceToChannel;
+    @Shadow @Final private Multimap<SoundSource, SoundInstance> instanceBySource;
+    @Shadow @Final private Map<SoundInstance, Integer> soundDeleteTime;
 
     @Inject(method = "pause", at = @At("HEAD"), cancellable = true)
     private void catchup$keepMusic(CallbackInfo ci) {
@@ -30,5 +33,18 @@ public abstract class SoundEngineMixin {
             });
         }
         ci.cancel();
+    }
+
+    /** A paused game doesn't drop finished sounds, so a track that ends would still count as playing. */
+    @Inject(method = "tick", at = @At("TAIL"))
+    private void catchup$dropEndedMusic(boolean paused, CallbackInfo ci) {
+        if (!paused || !Catchup.settings.musicWhilePaused) return;
+        instanceToChannel.entrySet().removeIf(entry -> {
+            SoundInstance sound = entry.getKey();
+            if (sound.getSource() != SoundSource.MUSIC || !entry.getValue().isStopped()) return false;
+            soundDeleteTime.remove(sound);
+            instanceBySource.remove(SoundSource.MUSIC, sound);
+            return true;
+        });
     }
 }

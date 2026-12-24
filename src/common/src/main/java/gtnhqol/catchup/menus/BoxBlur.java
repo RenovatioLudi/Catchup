@@ -29,6 +29,10 @@ public final class BoxBlur {
         available = !otherBlurMod;
     }
 
+    public static boolean available() {
+        return available;
+    }
+
     /** Blurs the screen as drawn so far. */
     static void apply(int radius) {
         if (!available || radius < 1) return;

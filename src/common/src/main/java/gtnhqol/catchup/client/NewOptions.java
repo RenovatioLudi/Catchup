@@ -1,6 +1,9 @@
 package gtnhqol.catchup.client;
 
 import gtnhqol.catchup.Catchup;
+//#if 1.20.1
+import gtnhqol.catchup.menus.BoxBlur;
+//#endif
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -85,7 +88,7 @@ public final class NewOptions {
 
     /** Before "Text Background Opacity", where 1.20.5 has it. */
     public static OptionInstance<?>[] accessibility(OptionInstance<?>[] list) {
-        if (Catchup.settings.newerMenus) {
+        if (Catchup.settings.newerMenus && BoxBlur.available()) {
             list = insert(list, options().textBackgroundOpacity(), menuBackgroundBlur());
         }
         if (Catchup.settings.hideSplashOption) {

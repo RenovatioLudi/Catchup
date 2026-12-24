@@ -1,6 +1,6 @@
-"""The single tree's preprocessor (shared by gen.py, merge.py and add_version.py).
+"""The single tree's preprocessor (shared by gen.py, sync.py and add_version.py).
 
-Source layout (the template folder):
+Source layout:
   versions.txt            the Minecraft versions, oldest first: "<mc> <its generated tree, relative to this folder>"
   src/<path>              one file for every version, either plain or with version blocks (below)
   versions/<mc>/<path>    a whole file for one version only; replaces src/<path> for that version
