@@ -31,6 +31,11 @@ public abstract class MenuScreenMixin {
         NewMenus.newFrame();
     }
 
+    @Inject(method = "renderBackground", at = @At("HEAD"))
+    private void catchup$asked(CallbackInfo ci) {
+        NewMenus.asked((Screen) (Object) this);
+    }
+
     // over the world, in place of the gray gradient
     @WrapOperation(method = "renderBackground", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/GuiGraphics;fillGradient(IIIIII)V"))

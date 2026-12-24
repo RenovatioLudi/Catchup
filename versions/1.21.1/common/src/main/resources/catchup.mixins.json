@@ -4,6 +4,7 @@
   "package": "gtnhqol.catchup.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "CategoryRuleEntryAccessor",
     "ChatOptionsMixin",
     "ChatScreenMixin",
     "CommandSuggestionsMixin",

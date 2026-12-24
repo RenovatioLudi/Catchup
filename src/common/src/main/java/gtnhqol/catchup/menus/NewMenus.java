@@ -33,6 +33,8 @@ public final class NewMenus {
     /** Whether the panorama has moved on this frame, and whether a background has been drawn. */
     private static boolean turned;
     private static boolean drawn;
+    /** Whether a menu screen asked for its background this frame, even one another mod then left out. */
+    private static boolean asked;
 
     private NewMenus() {
     }
@@ -44,6 +46,11 @@ public final class NewMenus {
     public static void newFrame() {
         turned = false;
         drawn = false;
+        asked = false;
+    }
+
+    public static void asked(Screen screen) {
+        if (!keepsGradient(screen)) asked = true;
     }
 
     /** One panorama for the title screen and every menu over it, so that it does not jump between them. */
@@ -93,7 +100,7 @@ public final class NewMenus {
 
     /** Whether this frame has one of these backgrounds; a list on any other screen keeps the game's look. */
     public static boolean listsChange() {
-        return on() && drawn;
+        return on() && (drawn || asked);
     }
 
     /** Under the lists of the two screens that draw no background of their own. */

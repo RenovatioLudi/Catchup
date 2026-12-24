@@ -3,6 +3,7 @@ package gtnhqol.catchup.mixin;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CraftingScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,8 +21,13 @@ public abstract class ContainerScreenKeysMixin {
     private void catchup$recipeKeys(int key, int scanCode, int modifiers, CallbackInfoReturnable<Boolean> cir) {
         Object self = this;
         // Space, Enter, keypad Enter
-        if ((key == 32 || key == 257 || key == 335) && (self instanceof InventoryScreen || self instanceof CraftingScreen)
-                && ((RecipeUpdateListener) self).getRecipeBookComponent().keyPressed(key, scanCode, modifiers)) {
+        if ((key != 32 && key != 257 && key != 335)
+                || !(self instanceof InventoryScreen || self instanceof CraftingScreen)) {
+            return;
+        }
+        RecipeBookComponent book = ((RecipeUpdateListener) self).getRecipeBookComponent();
+        // a focused book gets the key from the game itself
+        if (((AbstractContainerScreen<?>) self).getFocused() != book && book.keyPressed(key, scanCode, modifiers)) {
             cir.setReturnValue(true);
         }
     }

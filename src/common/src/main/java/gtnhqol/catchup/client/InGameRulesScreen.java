@@ -1,6 +1,6 @@
 package gtnhqol.catchup.client;
 
-import gtnhqol.catchup.Catchup;
+import gtnhqol.catchup.mixin.CategoryRuleEntryAccessor;
 import gtnhqol.catchup.mixin.EditGameRulesAccessor;
 import gtnhqol.catchup.mixin.RuleEntryAccessor;
 import gtnhqol.catchup.mixin.SelectionListInvoker;
@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.StringWidget;
@@ -164,15 +165,15 @@ public final class InGameRulesScreen extends EditGameRulesScreen {
         if (widget instanceof EditBox box) {
             box.setValue(value.serialize());
         } else if (widget instanceof CycleButton<?> button) {
-            if (value instanceof GameRules.BooleanValue bool) {
-                ((CycleButton<Boolean>) button).setValue(bool.get());
-            } else {
-                // another mod's kind of rule, such as Fabric's choice of names
-                try {
-                    ((CycleButton<Object>) button).setValue(value.getClass().getMethod("get").invoke(value));
-                } catch (ReflectiveOperationException | RuntimeException e) {
-                    Catchup.LOGGER.debug("Cannot show the value of game rule {}", key.getId(), e);
-                }
+            if (value instanceof GameRules.BooleanValue bool) ((CycleButton<Boolean>) button).setValue(bool.get());
+        } else if (widget instanceof Button button && !(value instanceof GameRules.BooleanValue)
+                && !(value instanceof GameRules.IntegerValue)) {
+            // another mod's choice of names (Fabric's enum rules): a button that goes to the next one
+            GameRules.Value<?> own = shown.getRule(key);
+            String before = own.serialize();
+            for (int press = 0; press < 100 && !own.serialize().equals(value.serialize()); press++) {
+                button.onPress();
+                if (own.serialize().equals(before)) break;
             }
         }
     }
@@ -207,9 +208,9 @@ public final class InGameRulesScreen extends EditGameRulesScreen {
         for (Row row : rows) {
             if (row.heading()) {
                 heading = row;
-                headingName = "";
+                headingName = row.entry() instanceof EditGameRulesScreen.CategoryRuleEntry category
+                        ? ((CategoryRuleEntryAccessor) category).catchup$label().getString() : "";
             } else {
-                if (row.key() != null) headingName = I18n.get(row.key().getCategory().getDescriptionId());
                 if (wanted.isEmpty() || matches(row, wanted, headingName)) {
                     if (heading != null) kept.add(heading.entry());
                     heading = null;
