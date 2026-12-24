@@ -35,8 +35,8 @@ The new options are in the settings screens where newer Minecraft has them. Ever
 on the mod's config screen (Forge and NeoForge mod list, or Mod Menu on Fabric) and in `config/catchup.properties`.
 
 Game rules can be edited in a world you host with cheats on, not on a remote server. With Sodium or Embeddium, or
-while a shader pack is on, the clouds and fog are left alone. Repeat Recipe/Trade is on R, as in 26.4. JEI and NEI
-use R for recipes, so rebind one of them. From the keyboard, the creative tabs still need the mouse.
+while a shader pack is on, the clouds and fog are left alone. Repeat Recipe/Trade is on R, as in 26.4. With JEI or NEI, R over an item opens
+its recipe as usual, and R elsewhere repeats. From the keyboard, the creative tabs still need the mouse.
 
 ## Building
 
