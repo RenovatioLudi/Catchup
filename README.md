@@ -1,5 +1,7 @@
 # Catchup
 
+[![CurseForge downloads](https://cf.way2muchnoise.eu/1899628.svg)](https://www.curseforge.com/minecraft/mc-mods/catchup-modern)
+
 Features from newer Minecraft, brought back to older versions, for Minecraft 1.20.1 (Forge, Fabric), 1.21.1,
 26.1.2, 26.2 and 26.3 (NeoForge, Fabric). Not affiliated with Mojang or the GTNH team.
 
