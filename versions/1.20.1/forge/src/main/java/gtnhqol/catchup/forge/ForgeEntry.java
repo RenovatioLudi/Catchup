@@ -77,6 +77,7 @@ public final class ForgeEntry {
             MinecraftForge.EVENT_BUS.addListener((RenderGuiEvent.Post e) ->
                     LegacyF3.drawAlwaysOn(e.getGuiGraphics(), e.getPartialTick()));
             // Forge draws the debug columns itself; take them last, with what other mods added
+            LegacyF3.columnsFromEvent = true;
             MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, (CustomizeGuiOverlayEvent.DebugText e) -> {
                 if (LegacyF3.overlayOpen() && LegacyF3.draw(e.getGuiGraphics(), e.getLeft(), e.getRight())) {
                     e.getLeft().clear();

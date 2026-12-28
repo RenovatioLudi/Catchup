@@ -41,11 +41,13 @@ public final class FabricClient implements ClientModInitializer {
             }
         });
         //#if <=1.21.1
-        Fog.otherRenderer = loader.isModLoaded("sodium") || loader.isModLoaded("vulkanmod");
+        boolean otherRenderer = loader.isModLoaded("sodium") || loader.isModLoaded("embeddium")
+                || loader.isModLoaded("vulkanmod");
+        Fog.otherRenderer = otherRenderer;
         Catchup.load("the F3 entries shown with F3 closed", () ->
                 HudRenderCallback.EVENT.register((graphics, delta) -> LegacyF3.drawAlwaysOn(graphics, 0F)));
         Catchup.load("the clouds", () -> {
-            Clouds.init(loader.isModLoaded("sodium") || loader.isModLoaded("vulkanmod"));
+            Clouds.init(otherRenderer);
             CoreShaderRegistrationCallback.EVENT.register(context ->
                     context.register(cloudShader(), DefaultVertexFormat.POSITION_TEX_COLOR_NORMAL, FarClouds::setShader));
         });

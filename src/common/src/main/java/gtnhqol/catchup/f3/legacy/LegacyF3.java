@@ -25,6 +25,8 @@ public final class LegacyF3 {
     private static final Sheet SHEET = new Sheet();
     private static final Map<String, Panel> MOD_PANELS = new HashMap<>();
     private static EntryList entries;
+    /** Set on Forge 1.20.1, where the panels are drawn from its event and never from the game's own column method. */
+    public static boolean columnsFromEvent;
 
     private LegacyF3() {
     }

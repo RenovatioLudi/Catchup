@@ -11,7 +11,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Draws panels in place of the two columns. Forge 1.20.1 draws the columns itself and is handled by its event. */
+/**
+ * Draws panels in place of the two columns. Forge 1.20.1 draws the columns itself and is handled by its event, but
+ * Embeddium there sends Forge's columns back through this method, also with F3 closed.
+ */
 @Mixin(DebugScreenOverlay.class)
 public abstract class LinesMixin {
 
@@ -19,7 +22,7 @@ public abstract class LinesMixin {
 
     @Inject(method = "renderLines", at = @At("HEAD"), cancellable = true)
     private void catchup$panels(GuiGraphics graphics, List<String> lines, boolean alignLeft, CallbackInfo ci) {
-        if (!F3.panelsOn()) return;
+        if (!F3.panelsOn() || LegacyF3.columnsFromEvent) return;
         if (alignLeft) {
             catchup$left = lines;
             ci.cancel();

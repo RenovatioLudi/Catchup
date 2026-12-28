@@ -38,10 +38,15 @@ public final class LineSorter {
         sorter.left(left);
         sorter.right(right);
         if (sorter.dimension != null) sorter.add(EntryId.PLAYER_POSITION, sorter.dimension);
-        // Angelica lists the memory held before the rate it is filled at
+        // Angelica lists the memory held before the rate it is filled at; another mod's lines there stay last
         List<Item> memory = sorter.entries.get(EntryId.MEMORY);
-        if (memory != null) memory.sort(Comparator.comparingInt(item -> MEMORY_ORDER.indexOf(item.name()) & 0xFF));
+        if (memory != null) memory.sort(Comparator.comparingInt(LineSorter::memoryRank));
         return sorter;
+    }
+
+    private static int memoryRank(Item item) {
+        // a plain line has no name, and the list refuses to look for null
+        return item.name() == null ? 0xFF : MEMORY_ORDER.indexOf(item.name()) & 0xFF;
     }
 
     private void add(EntryId entry, Item item) {
